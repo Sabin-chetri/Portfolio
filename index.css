@@ -1285,6 +1285,157 @@ footer {
     color: #ff5252;
 }
 
+.success-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(3, 8, 25, 0.55);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.success-popup.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.success-modal {
+    position: relative;
+    width: 100%;
+    max-width: 360px;
+    padding: 34px 28px 28px;
+    text-align: center;
+    background: linear-gradient(160deg, var(--bg-secondary), var(--bg-primary));
+    border: 1px solid var(--card-border);
+    border-radius: 22px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+    transform: scale(0.85) translateY(20px);
+    opacity: 0;
+    transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2), opacity 0.3s ease;
+}
+
+.success-popup.show .success-modal {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+}
+
+.success-check {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(0, 212, 255, 0.12);
+}
+
+.success-check svg {
+    width: 62px;
+    height: 62px;
+}
+
+.success-check-circle {
+    stroke: var(--accent);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 151;
+    stroke-dashoffset: 151;
+}
+
+.success-check-mark {
+    stroke: var(--accent2);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 36;
+    stroke-dashoffset: 36;
+}
+
+.success-popup.show .success-check-circle {
+    animation: drawCircle 0.6s ease forwards;
+}
+
+.success-popup.show .success-check-mark {
+    animation: drawCheck 0.4s ease 0.45s forwards;
+}
+
+@keyframes drawCircle {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes drawCheck {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+.success-title {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.success-text {
+    font-size: 14px;
+    line-height: 1.6;
+    opacity: 0.85;
+    margin-bottom: 22px;
+}
+
+.success-close {
+    padding: 11px 34px;
+    border: none;
+    border-radius: 12px;
+    background: var(--accent);
+    color: #00131a;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.success-close:hover {
+    box-shadow: 0 0 18px var(--accent);
+    transform: translateY(-2px);
+}
+
+.success-progress {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 4px;
+    width: 100%;
+    background: var(--accent);
+    transform-origin: left;
+    transform: scaleX(0);
+}
+
+.success-popup.show .success-progress {
+    animation: successProgress 4s linear forwards;
+}
+
+@keyframes successProgress {
+    from {
+        transform: scaleX(1);
+    }
+
+    to {
+        transform: scaleX(0);
+    }
+}
+
 /* ===== Skills Section ===== */
 .my-skills {
     margin: 100px 0;

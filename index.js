@@ -93,10 +93,12 @@ const observer = new IntersectionObserver((entries) => {
 
 document.addEventListener("DOMContentLoaded", () => {
     // ===== Typed.js Hero Text =====
-    new Typed('#element', {
-        strings: ['Web developer.', ' Full Stack Developer'],
-        typeSpeed: 80,
-    });
+    if (typeof Typed !== "undefined") {
+        new Typed('#element', {
+            strings: ['Web developer.', ' Full Stack Developer'],
+            typeSpeed: 80,
+        });
+    }
 
     const fadeIns = document.querySelectorAll(
         ".my-info, .services > div, .skill, .timeline-card, .project-card"
@@ -150,6 +152,36 @@ document.addEventListener("DOMContentLoaded", () => {
     // ===== FormSubmit Contact Form =====
     const contactForm = document.getElementById("contactForm");
     const formStatus = document.querySelector(".form-status");
+    const successPopup = document.getElementById("successPopup");
+    const successClose = successPopup.querySelector(".success-close");
+    const successProgress = successPopup.querySelector(".success-progress");
+    let successTimer;
+
+    function hideSuccessPopup() {
+        clearTimeout(successTimer);
+        successPopup.classList.remove("show");
+        successPopup.setAttribute("aria-hidden", "true");
+    }
+
+    function showSuccessPopup() {
+        clearTimeout(successTimer);
+        successPopup.classList.add("show");
+        successPopup.setAttribute("aria-hidden", "false");
+        successProgress.style.animation = "none";
+        void successProgress.offsetWidth;
+        successProgress.style.animation = "";
+        successTimer = setTimeout(hideSuccessPopup, 4000);
+    }
+
+    successClose.addEventListener("click", hideSuccessPopup);
+
+    successPopup.addEventListener("click", (e) => {
+        if (e.target === successPopup) hideSuccessPopup();
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") hideSuccessPopup();
+    });
 
     contactForm.addEventListener("submit", async (e) => {
         e.preventDefault();
@@ -185,6 +217,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 formStatus.className = "form-status success";
                 formStatus.textContent = "Message sent successfully!";
                 contactForm.reset();
+                showSuccessPopup();
             } else {
                 formStatus.className = "form-status error";
                 formStatus.textContent = data.message || "Something went wrong.";
