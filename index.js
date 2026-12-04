@@ -2,6 +2,8 @@ let nav_itm = document.querySelector(".nav-item");
 let burger = document.querySelector(".burger");
 let navLinks = document.querySelectorAll(".nav-list");
 
+const CONTACT_ENDPOINT = "";
+
 burger.addEventListener("click", () => {
     nav_itm.classList.toggle("active");
 });
@@ -198,21 +200,34 @@ document.addEventListener("DOMContentLoaded", () => {
             email: formData.get("Email"),
             subject: formData.get("Subject"),
             message: formData.get("Message"),
-            _subject: "New message from portfolio contact form",
-            _template: "table",
-            _captcha: "false",
         };
 
         try {
-            const res = await fetch("https://formsubmit.co/ajax/sabinkarki869@gmail.com", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    Accept: "application/json",
-                },
-                body: JSON.stringify(payload),
-            });
-            const data = await res.json();
+            let data;
+            if (CONTACT_ENDPOINT) {
+                const res = await fetch(CONTACT_ENDPOINT, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify(payload),
+                    redirect: "follow",
+                });
+                data = await res.json();
+            } else {
+                const res = await fetch("https://formsubmit.co/ajax/sabinkarki869@gmail.com", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Accept: "application/json",
+                    },
+                    body: JSON.stringify({
+                        ...payload,
+                        _subject: "New message from portfolio contact form",
+                        _template: "table",
+                        _captcha: "false",
+                    }),
+                });
+                data = await res.json();
+            }
             if (data.success === "true" || data.success === true) {
                 formStatus.className = "form-status success";
                 formStatus.textContent = "Message sent successfully!";
