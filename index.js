@@ -147,13 +147,13 @@ document.addEventListener("DOMContentLoaded", () => {
         skillObserver.observe(bar);
     });
 
-    // ===== Web3Forms Contact Form =====
+    // ===== FormSubmit Contact Form =====
     const contactForm = document.getElementById("contactForm");
     const formStatus = document.querySelector(".form-status");
 
     contactForm.addEventListener("submit", async (e) => {
         e.preventDefault();
-        const btn = contactForm.querySelector(".submit");
+        const btn = contactForm.querySelector(".submit-btn");
         const originalText = btn.innerHTML;
         btn.innerHTML = "sending...";
         btn.disabled = true;
@@ -161,15 +161,27 @@ document.addEventListener("DOMContentLoaded", () => {
         formStatus.textContent = "";
 
         const formData = new FormData(contactForm);
-        formData.append("access_key", "f39b026b-c3c2-4961-89c7-dac3baa3bdc5");
+        const payload = {
+            name: formData.get("Name"),
+            email: formData.get("Email"),
+            subject: formData.get("Subject"),
+            message: formData.get("Message"),
+            _subject: "New message from portfolio contact form",
+            _template: "table",
+            _captcha: "false",
+        };
 
-try {
-            const res = await fetch("https://api.web3forms.com/submit", {
+        try {
+            const res = await fetch("https://formsubmit.co/ajax/sabinkarki869@gmail.com", {
                 method: "POST",
-                body: formData,
+                headers: {
+                    "Content-Type": "application/json",
+                    Accept: "application/json",
+                },
+                body: JSON.stringify(payload),
             });
             const data = await res.json();
-            if (data.success) {
+            if (data.success === "true" || data.success === true) {
                 formStatus.className = "form-status success";
                 formStatus.textContent = "Message sent successfully!";
                 contactForm.reset();
