@@ -97,8 +97,11 @@ document.addEventListener("DOMContentLoaded", () => {
     // ===== Typed.js Hero Text =====
     if (typeof Typed !== "undefined") {
         new Typed('#element', {
-            strings: ['Web developer.', ' Full Stack Developer'],
-            typeSpeed: 80,
+            strings: ['Laravel & FastAPI backends.', 'React & Node.js apps.', 'Full Stack solutions.'],
+            typeSpeed: 70,
+            backSpeed: 35,
+            backDelay: 1600,
+            loop: true
         });
     }
 
