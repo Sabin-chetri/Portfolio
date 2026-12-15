@@ -94,17 +94,6 @@ const observer = new IntersectionObserver((entries) => {
 }, observerOptions);
 
 document.addEventListener("DOMContentLoaded", () => {
-    // ===== Typed.js Hero Text =====
-    if (typeof Typed !== "undefined") {
-        new Typed('#element', {
-            strings: ['Laravel & FastAPI backends.', 'React & Node.js apps.', 'Full Stack solutions.'],
-            typeSpeed: 70,
-            backSpeed: 35,
-            backDelay: 1600,
-            loop: true
-        });
-    }
-
     const fadeIns = document.querySelectorAll(
         ".my-info, .services > div, .skill, .timeline-card, .project-card"
     );

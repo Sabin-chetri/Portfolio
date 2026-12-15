@@ -224,8 +224,10 @@ footer[id] {
 }
 
 .front-view {
+    box-sizing: border-box;
     min-height: calc(100vh - 4rem);
-    padding: 60px 20px;
+    min-height: calc(100svh - 4rem);
+    padding: 20px;
     display: flex;
     justify-content: space-around;
     align-items: center;
@@ -237,7 +239,6 @@ footer[id] {
     position: relative;
     width: var(--img-size);
     height: var(--img-size);
-    animation: fadeUp 0.8s ease 1;
 }
 
 @keyframes fadeUp {
@@ -308,7 +309,6 @@ footer[id] {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
-    animation: fadeUp 0.8s ease 1;
 }
 
 .title {
@@ -1660,11 +1660,13 @@ footer {
 @media screen and (max-width:730px) {
     .front-view {
         flex-direction: column;
+        justify-content: center;
         height: auto;
-        min-height: 100vh;
-        margin: 60px 0;
-        gap: 5rem;
-        padding: 0 20px;
+        min-height: calc(100vh - 4rem);
+        min-height: calc(100svh - 4rem);
+        margin: 0;
+        gap: 2rem;
+        padding: 20px;
     }
 
     footer {
